@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Miggs 👀</title>
+
+  <!-- Confetti library -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <style>
+    body {
+      background-color: #ffe6eb;
+      font-family: 'Arial', sans-serif;
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .container {
+      text-align: center;
+      max-width: 600px;
+    }
+
+    h1 {
+      font-size: 48px;
+      color: #d6336c;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 22px;
+      color: #6c757d;
+      min-height: 30px;
+    }
+
+    .buttons {
+      position: relative;
+      height: 220px;
+      margin-top: 30px;
+    }
+
+    button {
+      font-size: 20px;
+      padding: 15px 35px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      position: absolute;
+      transition: transform 0.2s;
+    }
+
+    #yes {
+      background-color: #ff4d6d;
+      color: white;
+      left: 50%;
+      transform: translateX(-130%);
+    }
+
+    #no {
+      background-color: #adb5bd;
+      color: white;
+      left: 50%;
+      transform: translateX(20%);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>Miggs 👀<br>Will you be my Valentine? 💘</h1>
+    <p id="message"></p>
+
+    <div class="buttons">
+      <button id="yes" onclick="yesClicked()">Yes 💖</button>
+      <button id="no" onmouseover="moveNo()">No 💔</button>
+    </div>
+  </div>
+
+  <script>
+    const messages = [
+      "Nice try 😏",
+      "Wrong answer, Mihir.",
+      "Be serious.",
+      "You really thought you had a choice?",
+      "The audacity.",
+      "Try again 🤨",
+      "Embarrassing attempt.",
+      "This button is decorative only.",
+      "Absolutely not allowed."
+    ];
+
+    function moveNo() {
+      const noBtn = document.getElementById("no");
+      const msg = document.getElementById("message");
+
+      const x = Math.random() * 300 - 150;
+      const y = Math.random() * 180 - 90;
+
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+      msg.textContent = messages[Math.floor(Math.random() * messages.length)];
+    }
+
+    function yesClicked() {
+      confetti({
+        particleCount: 200,
+        spread: 90,
+        origin: { y: 0.6 }
+      });
+
+      document.body.innerHTML = `
+        <div style="
+          display:flex;
+          align-items:center;
+          justify-content:center;
+          height:100vh;
+          background:#ffe6eb;
+          font-family:Arial;
+          text-align:center;
+          padding:20px;">
+          <h1 style="color:#d6336c;font-size:52px;">
+            I KNEW IT 😌💘<br><br>
+            Happy Valentine’s, Miggs 💕<br>
+            You made the right choice, See you on Feb 14th.
+          </h1>
+        </div>
+      `;
+    }
+  </script>
+</body>
+</html>
